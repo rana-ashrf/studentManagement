@@ -1,0 +1,21 @@
+@admin_required
+def admin_student_block(request, student_id):
+    student = get_object_or_404(Student, id=student_id)
+
+    if request.method == 'POST':
+        student.is_blocked = not student.is_blocked
+        student.save()
+
+        if student.is_blocked:
+            messages.warning(request, f"{student.username} has been blocked.")
+        else:
+            messages.success(request, f"{student.username} has been unblocked.")
+
+        return redirect('admin_student_list')
+
+    context = {
+        'student': student,
+        'admin_username': request.session.get('admin_username')
+    }
+
+    return render(request, 'admin/student_block_confirm.html', context)

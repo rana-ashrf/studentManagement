@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex" style="min-height:100vh; background:#f5f7fb;">
+
+    <div class="flex-grow-1 p-4">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>Welcome back, {{ request.user.username }}!</h2>
+                <p class="text-muted">Here's your learning journey.</p>
+            </div>
+
+            <div>
+                {% if request.user.profile_photo %}
+                <img src="{{ request.user.profile_photo.url }}" class="rounded-circle" width="50" height="50">
+                {% else %}
+                <i class="fas fa-user-circle fa-3x text-secondary"></i>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body">
+                        <h6>Enrolled Courses</h6>
+                        <h2 class="text-primary">{{ enrolled_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body">
+                        <h6>Completed Courses</h6>
+                        <h2 class="text-success">{{ completed_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body">
+                        <h6>In Progress</h6>
+                        <h2 class="text-warning">{{ progress_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body">
+                        <h6>Dropped Courses</h6>
+                        <h2 style="color: purple;">{{ dropped_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PROGRESS + RECENT -->
+        <div class="row g-4 mb-4">
+
+            <!-- MY LEARNING PROGRESS (REAL) -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 rounded-4 p-4 h-100">
+                    <h4>My Learning Progress</h4>
+
+                    <div class="text-center my-4 position-relative d-inline-block">
+
+                        <svg width="160" height="160">
+
+                            <!-- BACKGROUND CIRCLE -->
+                            <circle cx="80" cy="80" r="70" stroke="#e9ecef" stroke-width="12" fill="none" />
+
+                            <!-- PROGRESS CIRCLE -->
+                            <circle cx="80" cy="80" r="70" stroke="#0d6efd" stroke-width="12" fill="none"
+                                stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="{{ circle_offset }}"
+                                transform="rotate(-90 80 80)" />
+
+                        </svg>
+
+                        <!-- TEXT INSIDE -->
+                        <div class="position-absolute top-50 start-50 translate-middle">
+                            <h2>{{ overall_progress }}%</h2>
+                        </div>
+
+                    </div>
+
+
+                    <p class="text-center">Keep going! You're doing great.</p>
+                </div>
+            </div>
+
+            <!-- RECENT COURSES -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 rounded-4 p-4 h-100">
+                    <h4>Recent Courses</h4>
+
+                    {% for enroll in recent_courses %}
+                    <div class="mb-4">
+                        <p class="mb-1">{{ enroll.course.title }}</p>
+
+                        <small class="text-muted d-block mb-3">
+                            {{ enroll.progress|default:0 }}% completed
+                        </small>
+                    </div>
+                    {% empty %}
+                    <p class="text-muted">No recent courses</p>
+                    {% endfor %}
+
+                    <a href="{% url 'my_courses' %}" class="text-decoration-none">
+                        View all my courses →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CONTINUE LEARNING -->
+        <div class="card shadow-sm border-0 rounded-4 p-5 text-center">
+            <h4>Continue Learning</h4>
+            <p class="text-muted">Pick up where you left off</p>
+
+            <a href="{% url 'my_courses' %}" class="btn btn-primary px-4 py-2 rounded-pill">
+                Go to My Courses
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

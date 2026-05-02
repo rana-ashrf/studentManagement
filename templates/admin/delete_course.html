@@ -1,0 +1,95 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="delete-wrapper">
+
+    <div class="delete-card">
+
+        <h2>Delete Course</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ course.title }}</strong>?
+        </p>
+
+        <p class="warning-text">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="btn-group">
+                <a href="{% url 'admin_courses' %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="delete-btn">
+                    Yes, Delete
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+.delete-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px;
+}
+
+.delete-card {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.delete-card h2 {
+    margin-bottom: 15px;
+    font-size: 26px;
+}
+
+.warning-text {
+    color: #dc2626;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.btn-group {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.cancel-btn {
+    padding: 12px 20px;
+    background: #e5e7eb;
+    color: #111827;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.delete-btn {
+    padding: 12px 20px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+</style>
+
+{% endblock %}

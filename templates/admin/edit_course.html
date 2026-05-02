@@ -1,0 +1,163 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="form-wrapper">
+
+    <div class="form-card">
+
+        <div class="form-header">
+            <h2>Edit Course</h2>
+            <p>Update course details</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label>Course Title</label>
+                    {{ form.title }}
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    {{ form.category }}
+                </div>
+
+                <div class="form-group">
+                    <label>Level</label>
+                    {{ form.level }}
+                </div>
+
+                <div class="form-group">
+                    <label>Instructor</label>
+                    {{ form.instructor }}
+                </div>
+
+                <div class="form-group">
+                    <label>Duration</label>
+                    {{ form.duration }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Description</label>
+                    {{ form.description }}
+                </div>
+
+                <div class="form-group">
+                    <label>Thumbnail</label>
+                    {{ form.thumbnail }}
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    {{ form.status }}
+                </div>
+
+            </div>
+
+            <div class="button-group">
+                <a href="{% url 'admin_courses' %}" class="cancel-btn">Cancel</a>
+                <button type="submit" class="submit-btn">
+                    Update Course
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 950px;
+    background: white;
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.form-header {
+    margin-bottom: 35px;
+}
+
+.form-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    color: #6b7280;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.cancel-btn {
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: #f3f4f6;
+    color: #111827;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.submit-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #7c3aed;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+</style>
+
+{% endblock %}

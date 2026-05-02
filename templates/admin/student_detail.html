@@ -1,0 +1,112 @@
+{% extends 'admin/admin_base.html' %}
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-5">
+
+            <div class="text-center mb-4">
+
+                {% if student.profile_photo %}
+                    <img src="{{ student.profile_photo.url }}"
+                         class="rounded-circle shadow"
+                         width="120"
+                         height="120"
+                         style="object-fit: cover;">
+                {% else %}
+                    <div class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center shadow"
+                         style="width:120px; height:120px; font-size:40px;">
+                        {{ student.username|first|upper }}
+                    </div>
+                {% endif %}
+
+                <h3 class="fw-bold mt-3">{{ student.username }}</h3>
+
+                {% if student.is_blocked %}
+                    <span class="badge bg-danger">Blocked</span>
+                {% else %}
+                    <span class="badge bg-success">Active</span>
+                {% endif %}
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <label class="fw-semibold text-muted">Email</label>
+                    <p class="fs-5">{{ student.email }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="fw-semibold text-muted">Joining Date</label>
+                    <p class="fs-5">{{ student.joining_date }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="fw-semibold text-muted">LinkedIn</label>
+                    <p class="fs-5">
+                        {% if student.linkedin %}
+                            <a href="{{ student.linkedin }}" target="_blank">
+                                {{ student.linkedin }}
+                            </a>
+                        {% else %}
+                            Not Provided
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="fw-semibold text-muted">GitHub</label>
+                    <p class="fs-5">
+                        {% if student.github %}
+                            <a href="{{ student.github }}" target="_blank">
+                                {{ student.github }}
+                            </a>
+                        {% else %}
+                            Not Provided
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="col-12">
+                    <label class="fw-semibold text-muted">Bio</label>
+                    <p class="fs-5">
+                        {% if student.bio %}
+                            {{ student.bio }}
+                        {% else %}
+                            No bio available.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="col-12">
+                    <label class="fw-semibold text-muted">Location</label>
+                    <p class="fs-5">
+                        {% if student.location %}
+                            {{ student.location }}
+                        {% else %}
+                            Not Provided
+                        {% endif %}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <a href="{% url 'admin_student_edit' student.id %}"
+                   class="btn btn-warning">
+                   Edit Student
+                </a>
+
+                <a href="{% url 'admin_student_list' %}"
+                   class="btn btn-dark">
+                   Back to Students
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

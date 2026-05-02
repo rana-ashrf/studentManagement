@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafc;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #111827, #1f2937);
+            color: white;
+            padding: 30px 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .sidebar h3 i {
+            margin-right: 10px;
+            color: #60a5fa;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            color: #d1d5db;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: 0.3s ease;
+            font-size: 15px;
+            font-weight: 500;
+
+            
+
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .sidebar a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .topbar h2 {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .topbar p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            background: white;
+            padding: 10px 18px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .admin-profile i {
+            font-size: 20px;
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 12px;
+            border-radius: 50%;
+        }
+
+        /* Alerts */
+        .alert {
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive */
+        @media(max-width: 992px) {
+            .dashboard-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-radius: 0;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .admin-profile {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h3>
+                <i class="fas fa-graduation-cap"></i> SMS Admin
+            </h3>
+
+         
+            <div>
+                <a href="{% url 'admin_dashboard' %}"
+                    class="{% if 'admin_dashboard' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+
+                <a href="{% url 'admin_student_list' %}"
+                    class="{% if 'admin_student' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="fas fa-user-graduate"></i> Students
+                </a>
+
+                <a href="{% url 'admin_courses' %}"
+                    class="{% if 'admin_courses' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="fas fa-book"></i> Courses
+                </a>
+
+                <a href="{% url 'admin_lessons' %}"
+                    class="{% if 'admin_lessons' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="fas fa-play-circle"></i> Lessons
+                </a>
+
+                <a href="{% url 'pending_enrollments' %}"
+                    class="{% if 'pending_enrollments' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="fas fa-hourglass-half"></i> Enrolled
+                </a>
+            </div>
+
+          
+            <a href="{% url 'admin_logout' %}" style="margin-top:auto;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+
+            <!-- Messages -->
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Page Content -->
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

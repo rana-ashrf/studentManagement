@@ -1,0 +1,126 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Lesson Management</h2>
+        </div>
+
+        <a href="{% url 'add_lesson' %}" class="btn btn-primary">
+            + Add New Lesson
+        </a>
+    </div>
+
+    <form method="GET" class="row mb-4" id="lessonFilterForm">
+        <div class="col-md-4">
+            <input type="text" name="search" class="form-control"
+                   placeholder="Search lessons..."
+                   value="{{ search_query }}"
+                   id="searchInput">
+        </div>
+
+        <div class="col-md-3">
+            <select name="course" class="form-select" id="courseFilter">
+                <option value="">All Courses</option>
+                {% for course in courses %}
+                    <option value="{{ course.id }}" {% if course_filter == course.id|stringformat:"s" %}selected{% endif %}>
+                        {{ course.title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="status" class="form-select" id="statusFilter">
+                <option value="">All Status</option>
+                <option value="Published" {% if status_filter == 'Published' %}selected{% endif %}>Published</option>
+                <option value="Draft" {% if status_filter == 'Draft' %}selected{% endif %}>Draft</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-dark w-100">Filter</button>
+        </div>
+    </form>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Lesson Title</th>
+                        <th>Course</th>
+                        <th>Duration</th>
+                        <th>Order</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for lesson in lessons %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ lesson.title }}</td>
+                        <td>{{ lesson.course.title }}</td>
+                        <td>{{ lesson.duration }}</td>
+                        <td>{{ lesson.order }}</td>
+                        <td>
+                            {% if lesson.status == 'Published' %}
+                                <span class="badge bg-success">Published</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Draft</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'edit_lesson' lesson.id %}" class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_lesson' lesson.id %}" class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            No lessons found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const form = document.getElementById('lessonFilterForm');
+    const searchInput = document.getElementById('searchInput');
+    const courseFilter = document.getElementById('courseFilter');
+    const statusFilter = document.getElementById('statusFilter');
+
+    let typingTimer;
+
+    searchInput.addEventListener('keyup', function () {
+        clearTimeout(typingTimer);
+
+        typingTimer = setTimeout(function () {
+            form.submit();
+        }, 500);
+    });
+
+    courseFilter.addEventListener('change', function () {
+        form.submit();
+    });
+
+    statusFilter.addEventListener('change', function () {
+        form.submit();
+    });
+</script>
+{% endblock %}

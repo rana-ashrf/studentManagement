@@ -1,0 +1,107 @@
+{% extends 'admin/admin_base.html' %}
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-5">
+
+            <h3 class="fw-bold mb-4">Edit Student</h3>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Username</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ form.username.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ form.email.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Joining Date</label>
+                        {{ form.joining_date }}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Profile Photo</label>
+                        {{ form.profile_photo }}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">LinkedIn</label>
+                        {{ form.linkedin }}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">GitHub</label>
+                        {{ form.github }}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Location</label>
+                        {{ form.location }}
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Bio</label>
+                        {{ form.bio }}
+                    </div>
+
+                </div>
+
+                <div class="mt-4 d-flex gap-3">
+                    <button type="submit" class="btn btn-success px-4">
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'admin_student_list' %}"
+                       class="btn btn-dark px-4">
+                       Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    input, textarea, select {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+</style>
+
+{% endblock %}

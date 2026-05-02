@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #eef2f7, #ffffff);
+            height: 100vh;
+        }
+
+        .navbar {
+            padding: 15px 30px;
+        }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+        }
+
+        .hero p {
+            color: #6c757d;
+        }
+
+        .btn-lg {
+            padding: 10px 25px;
+            border-radius: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔝 NAVBAR -->
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <!-- LEFT -->
+        <span class="navbar-brand fw-bold">SMS</span>
+
+        <!-- RIGHT -->
+        <div>
+            <a href="/login/" class="btn btn-outline-light me-2">Login</a>
+            <a href="/register/" class="btn btn-primary">Register</a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- 🎯 HERO SECTION -->
+<div class="hero">
+    <h1 class="display-4">Welcome to Student Management System</h1>
+    <p class="lead mt-3">
+        Manage your courses, profile, and progress easily
+    </p>
+
+    <a href="/register/" class="btn btn-primary btn-lg mt-4">
+        Get Started
+    </a>
+</div>
+
+</body>
+</html>

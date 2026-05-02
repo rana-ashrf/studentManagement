@@ -1,0 +1,163 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="view-wrapper">
+
+    <!-- Course Header -->
+    <div class="course-header">
+
+        <img src="{{ course.thumbnail.url }}" class="course-img">
+
+        <div class="course-info">
+            <h2>{{ course.title }}</h2>
+            <p>{{ course.description }}</p>
+
+            <div class="meta">
+                <span><b>Instructor:</b> {{ course.instructor }}</span>
+                <span><b>Category:</b> {{ course.category }}</span>
+                <span><b>Level:</b> {{ course.level }}</span>
+                <span><b>Duration:</b> {{ course.duration }}</span>
+            </div>
+
+            <div class="status">
+                <b>Status:</b> {{ course.status }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-box">
+        <div class="stat">
+            <h3>{{ students_count }}</h3>
+            <p>Enrolled Students</p>
+        </div>
+
+        <div class="stat">
+            <h3>{{ lessons|length }}</h3>
+            <p>Total Lessons</p>
+        </div>
+    </div>
+
+    <!-- Lessons -->
+    <div class="lesson-section">
+        <h3>Course Lessons</h3>
+
+        {% for lesson in lessons %}
+        <div class="lesson-card">
+            <div>
+                <b>{{ lesson.order }}. {{ lesson.title }}</b>
+                <p>{{ lesson.description }}</p>
+            </div>
+
+            <span class="duration">
+                {{ lesson.duration }}
+            </span>
+        </div>
+        {% empty %}
+        <p>No lessons added yet.</p>
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'admin_courses' %}" class="back-btn">
+        ← Back to Courses
+    </a>
+
+</div>
+
+<style>
+.view-wrapper {
+    padding: 30px;
+}
+
+.course-header {
+    display: flex;
+    gap: 25px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.course-img {
+    width: 250px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.course-info h2 {
+    margin-bottom: 10px;
+}
+
+.course-info p {
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.status {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.stats-box {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.stat {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat h3 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.lesson-section {
+    margin-top: 30px;
+}
+
+.lesson-card {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.duration {
+    font-weight: 600;
+    color: #7c3aed;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 16px;
+    background: #111827;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+</style>
+
+{% endblock %}

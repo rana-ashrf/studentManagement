@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3 class="mb-4">Profile</h3>
+
+<div class="row g-4">
+
+    <!-- LEFT PROFILE CARD -->
+    <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm">
+
+            {% if request.user.profile_photo %}
+            <img src="{{ request.user.profile_photo.url }}" class="rounded-circle mb-3" width="120" height="120">
+            {% else %}
+            <img src="https://via.placeholder.com/120" class="rounded-circle mb-3">
+            {% endif %}
+
+            <h5>{{ request.user.username }}</h5>
+            <p class="text-muted">Student</p>
+
+            <hr>
+
+            <p>📧 {{ request.user.email }}</p>
+
+            <p>📅 Joined: {{ request.user.joining_date }}</p>
+
+        </div>
+    </div>
+
+    <!-- RIGHT DETAILS -->
+    <div class="col-md-8">
+        <div class="card p-4 shadow-sm">
+
+            <div class="d-flex justify-content-between">
+                <h5>Personal Information</h5>
+                <a href="{% url 'edit_profile' %}" class="btn btn-outline-primary btn-sm">
+                    Edit Profile
+                </a>
+            </div>
+
+            <hr>
+
+            <table class="table table-borderless">
+
+                <tr>
+                    <th>Full Name</th>
+                    <td>{{ request.user.username }}</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>{{ request.user.email }}</td>
+                </tr>
+
+
+
+                <tr>
+                    <th>Location</th>
+                    <td>{{ request.user.location }}</td>
+                </tr>
+
+                <tr>
+                    <th>Bio</th>
+                    <td>{{ request.user.bio }}</td>
+                </tr>
+                <tr>
+                    <th>Resume</th>
+                    <td>
+                        {% if request.user.resume %}
+                        <a href="{{ request.user.resume.url }}" target="_blank">Download Resume</a>
+                        {% else %}
+                        Not uploaded
+                        {% endif %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>LinkedIn</th>
+                    <td>
+                        {% if request.user.linkedin %}
+                        <a href="{{ request.user.linkedin }}" target="_blank">{{ request.user.linkedin }}</a>
+                        {% else %}
+                        Not added
+                    </td>
+                    {% endif %}
+                </tr>
+
+                <tr>
+                    <th>GitHub</th>
+                    <td>
+                        {% if request.user.github %}
+                        <a href="{{ request.user.github }}" target="_blank">{{ request.user.github }}</a>
+                        {% else %}
+                        Not added
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
